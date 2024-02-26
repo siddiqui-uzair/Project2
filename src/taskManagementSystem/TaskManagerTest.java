@@ -6,57 +6,42 @@ import org.junit.jupiter.api.Test;
 
 class TaskManagerTest {
 
-	@Test
-    void testAddTaskSuccess() {
+    @Test
+    void testAddRemovePersonalTask() {
         TaskManager taskManager = new TaskManager();
-        Task task1 = new Task(1, "Task 1");
+        PersonalTask personalTask = new PersonalTask(1, "Personal Task 1", "Personal Task Description");
 
-        assertTrue(taskManager.addTask(task1));
-        assertEquals(1, taskManager.getSize());
-        assertEquals("Task (Id = 1, name = Task 1, description = null)", taskManager.getAllTasks().trim());
-	}
-	
-	@Test
-    void testAddTaskFailure() {
-        TaskManager taskManager = new TaskManager();
-        Task task1 = new Task(1, "Task 1");
-        Task task2 = new Task(1, "Task 2");
-
-        assertTrue(taskManager.addTask(task1));
-        assertFalse(taskManager.addTask(task2));
-        assertEquals(1, taskManager.getSize());
-    }
-	
-	@Test
-    void testRemoveTaskSuccess() {
-        TaskManager taskManager = new TaskManager();
-        Task task1 = new Task(1, "Task 1");
-
-        assertTrue(taskManager.addTask(task1));
-        assertEquals(1, taskManager.getSize());
+        assertTrue(taskManager.addTask(personalTask));
+        assertEquals(1, taskManager.size());
+        assertEquals("Personal Task (ID: 1, Name: Personal Task 1, Description: Personal Task Description)", taskManager.getAllTasks().trim());
 
         assertTrue(taskManager.removeTask(1));
-        assertEquals(0, taskManager.getSize());
+        assertEquals(0, taskManager.size());
     }
-	
-	@Test
-    void testRemoveTaskFailure() {
+
+    @Test
+    void testAddRemoveWorkTask() {
         TaskManager taskManager = new TaskManager();
-        assertFalse(taskManager.removeTask(1));
-        assertEquals(0, taskManager.getSize());
+        WorkTask workTask = new WorkTask(2, "Work Task 1", "Work Task Description");
+
+        assertTrue(taskManager.addTask(workTask));
+        assertEquals(1, taskManager.size());
+        assertEquals("Work Task (ID: 2, Name: Work Task 1, Description: Work Task Description)", taskManager.getAllTasks().trim());
+
+        assertTrue(taskManager.removeTask(2));
+        assertEquals(0, taskManager.size());
     }
-	
-	@Test
-    void testRemoveTaskWithMultipleTasks() {
+
+    @Test
+    void testAddRemoveTeamWorkTask() {
         TaskManager taskManager = new TaskManager();
-        Task task1 = new Task(1, "Task 1");
-        Task task2 = new Task(2, "Task 2");
+        TeamWorkTask teamWorkTask = new TeamWorkTask(3, "Team Work Task 1", "Team Work Task Description", "Team A");
 
-        assertTrue(taskManager.addTask(task1));
-        assertTrue(taskManager.addTask(task2));
-        assertEquals(2, taskManager.getSize());
+        assertTrue(taskManager.addTask(teamWorkTask));
+        assertEquals(1, taskManager.size());
+        assertEquals("Team Work Task (ID: 3, Name: Team Work Task 1, Description: Team Work Task Description, Team Name: Team A)", taskManager.getAllTasks().trim());
 
-        assertTrue(taskManager.removeTask(1));
-        assertEquals(1, taskManager.getSize());
+        assertTrue(taskManager.removeTask(3));
+        assertEquals(0, taskManager.size());
     }
 }

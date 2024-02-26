@@ -1,43 +1,51 @@
 package taskManagementSystem;
 
-	import java.util.ArrayList;
+import java.util.ArrayList;
 
-	class TaskManager {
-	    private ArrayList<Task> tasks;
+class TaskManager extends ArrayList<Task> {
 
-	    public TaskManager() {
-	        this.tasks = new ArrayList<>();
-	    }
+    public TaskManager() {
+    }
 
-	    public boolean addTask(Task newTask) {
-	        for (Task existingTask : tasks) {
-	            if (existingTask.getId() == newTask.getId()) {
-	                return false; 
-	            }
-	        }
-	        tasks.add(newTask);
-	        return true; 
-	    }
-	    
-	    public boolean removeTask(int taskId) {
-	        for (Task task : tasks) {
-	            if (task.getId() == taskId) {
-	                tasks.remove(task);
-	                return true; 
-	            }
-	        }
-	        return false; 
-	    }
+    public boolean addTask(Task newTask) {
+        if (containsTaskWithId(newTask.getId())) {
+            return false;
+        }
+        add(newTask);
+        return true;
+    }
 
-	    public int getSize() {
-	        return tasks.size();
-	    }
-	    
-	    public String getAllTasks() {
-	        String result = "";
-	        for (Task task : tasks) {
-	            result += task.toString() + "\n";
-	        }
-	        return result;
-	    }
-	}	
+    public boolean removeTask(int taskId) {
+        ArrayList<Task> tasksToRemove = new ArrayList<>();
+
+        for (Task task : this) {
+            if (task.getId() == taskId) {
+                tasksToRemove.add(task);
+            }
+        }
+
+        for (Task taskToRemove : tasksToRemove) {
+            remove(taskToRemove);
+        }
+
+        return !tasksToRemove.isEmpty();
+    }
+
+    public String getAllTasks() {
+        String result = "";
+        for (Task task : this) {
+            result += task + "\n";
+        }
+        return result;
+    }
+
+    private boolean containsTaskWithId(int taskId) {
+
+    	for (Task task : this) {
+            if (task.getId() == taskId) {
+                return true;
+            }
+        }
+        return false;
+    }
+}
