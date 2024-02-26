@@ -12,4 +12,8 @@ public class TeamWorkTask extends WorkTask {
  public String toString() {
      return "Team Work Task (ID: " + getId() + ", Name: " + getName() + ", Description: " + getDescription() + ", Team Name: " + teamName + ")";
  }
+ 
+ public void remindUser() {
+     System.out.println("Reminder: Team work task '" + getName() + "' for team '" + teamName + "' needs attention.");
+ }
 }

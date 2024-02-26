@@ -9,4 +9,9 @@ public class WorkTask extends Task {
  public String toString() {
      return "Work Task (ID: " + getId() + ", Name: " + getName() + ", Description: " + getDescription() + ")";
  }
+ public void remindUser() {
+     System.out.println("Reminder: Work task '" + getName() + "' needs attention.");
+ }
 }
+
+
