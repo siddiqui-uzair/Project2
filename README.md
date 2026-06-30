@@ -42,3 +42,10 @@ src/
 ├── TaskManager.java       # Management logic
 
 └── Tests.java             # Unit tests
+
+## Skills Demonstrated
+
+- OOP principles (inheritance, polymorphism)
+- Design patterns
+- Task scheduling & management
+- Data structure manipulation
